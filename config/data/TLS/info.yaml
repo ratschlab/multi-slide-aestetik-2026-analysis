@@ -1,0 +1,26 @@
+DATASET: "TLS"
+
+IMAGE_FORMAT: "tif"
+
+SAMPLE:
+  - LC1
+  - LC2
+  - LC3
+  - LC5
+
+CROSS_VALIDATION_SPLIT_DONORWISE:
+  "fold1_dw": [[LC1], [LC2, LC3, LC5]]
+  "fold2_dw": [[LC2], [LC1, LC3, LC5]]
+  "fold3_dw": [[LC3], [LC1, LC2, LC5]]
+  "fold4_dw": [[LC5], [LC1, LC2, LC3]]
+  
+CROSS_VALIDATION_SPLIT_CROSSDONOR:
+  "fold1_cd": [[LC1, LC2], [LC3, LC5]]
+  "fold2_cd": [[LC1, LC3], [LC2, LC5]]
+  "fold3_cd": [[LC1, LC5], [LC2, LC3]]
+
+MODEL_TUNE:
+  - GraphST
+
+BATCH_KEY:
+  - sample 

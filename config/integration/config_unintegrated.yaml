@@ -1,0 +1,3 @@
+# Passing some default value to make Snakemake workflow more uniform
+n_comps:
+  - 20
