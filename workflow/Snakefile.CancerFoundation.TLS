@@ -1,0 +1,48 @@
+import yaml
+
+sys.path.insert(0, "workflow")
+from scripts.utils.utils_tuning import prepare_tuning_configs
+
+# DATASET = "maynard_human_brain_analysis"
+# DATASET = "10x_TuPro"
+DATASET = "TLS"
+
+with open(f"config/data/{DATASET}/info_ablation.yaml", 'r') as stream:
+    DATASET_INFO_ABLATION = yaml.safe_load(stream)
+
+(
+    CROSS_VALIDATION_SPLIT_NAMES_DONORWISE, CROSS_VALIDATION_SPLIT_NAMES_CROSSDONOR, 
+    FOLD_NAMES_DONORWISE, FOLD_NAMES_CROSSDONOR, 
+    CROSS_VALIDATION_SPLIT_DICT, 
+    PARAM_FILE_NAMES_ABLATION_DICT, PARAM_FILE_NAMES_DICT
+) = prepare_tuning_configs(DATASET)
+
+#=====================================================================#
+#                            Rule Imports                             #
+#=====================================================================#
+include: "rules/evaluating/parameter_evaluation_CancerFoundation.smk"
+include: "rules/tuning/parameter_tuning_CancerFoundation_Harmony.smk"
+
+rule all:
+    input:
+        # CancerFoundation
+        expand(
+            "results/{dataset}/eval/{fold_name}/CancerFoundation/batch_key_{batch_key}/score.csv",
+            dataset = DATASET,
+            fold_name = FOLD_NAMES_CROSSDONOR,
+            batch_key = ["sample"]
+        ),
+        # CancerFoundation + Harmony
+        expand(
+            "results/{dataset}/eval/{fold_name}/CancerFoundation_Harmony/batch_key_{batch_key}/score.csv",
+            dataset = DATASET,
+            fold_name = FOLD_NAMES_CROSSDONOR,
+            batch_key = ["sample"]
+        ),
+        expand(
+            "results/{dataset}/eval/{fold_name}/CancerFoundation_Harmony/batch_key_{batch_key}/AESTETIK/{model_tune}/score.csv",
+            dataset = DATASET,
+            fold_name = FOLD_NAMES_CROSSDONOR,
+            batch_key = ["sample"],
+            model_tune = ["AESTETIK"]
+        )

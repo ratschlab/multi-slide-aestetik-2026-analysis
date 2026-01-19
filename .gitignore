@@ -1,0 +1,40 @@
+# Workflow results and intermediate files
+results/
+logs/
+scratch/
+benchmark/
+.snakemake/
+*.snakemake/
+lightning_logs/
+checkpoints
+
+# Data directory
+data/**/*.h5ad
+data/**/*.json
+data/**/*.tif
+data/models/CancerFoundation/assets/*
+!data/**/.gitkeep
+
+
+# Python cache and virtual environments
+__pycache__/
+*.pyc
+.venv/
+venv/
+ENV/
+
+# Conda environment directories and lock files
+.env/
+*.yaml.lock
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# images and .h5ad files
+*.h5ad 

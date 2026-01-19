@@ -1,0 +1,41 @@
+import yaml
+
+sys.path.insert(0, "workflow")
+from scripts.utils.utils_tuning import prepare_tuning_configs
+
+# DATASET = "maynard_human_brain_analysis"
+DATASET = "10x_TuPro"
+# DATASET = "TLS"
+
+with open(f"config/data/{DATASET}/info_ablation.yaml", 'r') as stream:
+    DATASET_INFO_ABLATION = yaml.safe_load(stream)
+
+(
+    CROSS_VALIDATION_SPLIT_NAMES_DONORWISE, CROSS_VALIDATION_SPLIT_NAMES_CROSSDONOR, 
+    FOLD_NAMES_DONORWISE, FOLD_NAMES_CROSSDONOR, 
+    CROSS_VALIDATION_SPLIT_DICT, 
+    PARAM_FILE_NAMES_ABLATION_DICT, PARAM_FILE_NAMES_DICT
+) = prepare_tuning_configs(DATASET)
+
+#=====================================================================#
+#                            Rule Imports                             #
+#=====================================================================#
+include: "rules/preprocessing/extract_morphology_features.smk"
+include: "rules/preprocessing/pre_merge_processing.smk"
+include: "rules/preprocessing/merge_morphology_features.smk"
+include: "rules/tuning/parameter_tuning_AESTETIK.smk"
+#=====================================================================#
+#                           Workflow Targets                          #
+#=====================================================================#
+rule all:
+    input:
+        expand(
+            "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/AESTETIK/{model_tune}/score.csv",
+            dataset = DATASET,
+            fold_name = FOLD_NAMES_CROSSDONOR,
+            method_tune = ["unintegrated"],
+            batch_key = ["sample"],
+            image_feature_model = ["inception"],
+            model_tune = ["AESTETIK"]
+        ),
+
