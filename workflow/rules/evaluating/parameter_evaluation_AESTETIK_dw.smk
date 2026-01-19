@@ -202,17 +202,17 @@ rule score_data_integration_eval_dw:
 #                               AESTETIK                              #
 #=====================================================================#
 
-# By default hvg 3000
+# We always assume hvg_num = 3000
 rule data_integrate_t_AESTETIK_eval_dw:
     input:
         adata_in = "results/{dataset}/preprocessing/merging/merged.h5ad",
-        param_file = "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/AESTETIK/{model_tune}/best_params_data_integration.yaml"
+        param_file = "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/{hvg_num}/AESTETIK/{model_tune}/best_params_data_integration.yaml"
     output:
-        data_integrated_t_out = "results/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/AESTETIK/{model_tune}/{samples}/{hvg_num}/data_integrated_t.npy"
+        data_integrated_t_out = "results/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/{hvg_num}/AESTETIK/{model_tune}/{samples}/data_integrated_t.npy"
     params:
         sample_list = lambda wildcards: " ".join(wildcards.samples.split("_"))
     log:
-        "logs/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/AESTETIK/{image_feature_model}/{model_tune}/{samples}/{hvg_num}/data_integrate_t.log"
+        "logs/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/AESTETIK/{image_feature_model}/{hvg_num}/{model_tune}/{samples}/data_integrate_t.log"
     conda:
         lambda wildcards: "scvi-env" if "scvi" in wildcards.method_tune else "integration-env"
     shell:
@@ -261,58 +261,12 @@ rule data_integrate_m_AESTETIK_eval_dw:
             > {log} 2>&1        
         """   
 
-# rule AESTETIK_cluster_t_prior_eval:
-#     input: 
-#         adata_in = "results/{dataset}/preprocessing/merging/merged.h5ad",
-#         batch_corrected_transcriptomics_in = "results/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/AESTETIK/{model_tune}/{samples}/data_integrated_t.npy"
-#     output:
-#         cluster_out = "results/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/AESTETIK/{model_tune}/{samples}/cluster_t_prior.npy"
-#     params: 
-#         sample_list=lambda wildcards: wildcards.samples.split("_")
-#     conda:
-#         "aestetik-dev"
-#     log:
-#         "logs/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/AESTETIK/{model_tune}/{samples}/cluster_t_prior.log"    
-#     shell:
-#         """
-#         python -u workflow/scripts/models/cluster.py \
-#             --adata_in {input.adata_in} \
-#             --latent_in {input.batch_corrected_transcriptomics_in} \
-#             --cluster_out {output.cluster_out} \
-#             --samples {params.sample_list} \
-#             --dataset {wildcards.dataset} \
-#             > {log} 2>&1
-#         """  
-
-# rule AESTETIK_cluster_m_prior_eval:
-#     input: 
-#         adata_in = "results/{dataset}/preprocessing/merging/merged.h5ad",
-#         batch_corrected_transcriptomics_in = "results/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/AESTETIK/{model_tune}/{samples}/data_integrated_m.npy"
-#     output:
-#         cluster_out = "results/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/AESTETIK/{model_tune}/{samples}/cluster_m_prior.npy"
-#     params: 
-#         sample_list=lambda wildcards: wildcards.samples.split("_")
-#     conda:
-#         "aestetik-dev"
-#     log:
-#         "logs/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/AESTETIK/{model_tune}/{samples}/cluster_m_prior.log"    
-#     shell:
-#         """
-#         python -u workflow/scripts/models/cluster.py \
-#             --adata_in {input.adata_in} \
-#             --latent_in {input.batch_corrected_transcriptomics_in} \
-#             --cluster_out {output.cluster_out} \
-#             --samples {params.sample_list} \
-#             --dataset {wildcards.dataset} \
-#             > {log} 2>&1
-#         """  
-
 rule latent_cluster_AESTETIK_eval:
     input:
         adata_in = "results/{dataset}/preprocessing/merging/merged.h5ad",
-        batch_corrected_transcriptomics_in = "results/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/AESTETIK/{model_tune}/{samples}/{hvg_num}/data_integrated_t.npy",
+        batch_corrected_transcriptomics_in = "results/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/{hvg_num}/AESTETIK/{model_tune}/{samples}/data_integrated_t.npy",
         batch_corrected_morphology_in = "results/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/AESTETIK/{model_tune}/{samples}/data_integrated_m.npy",
-        param_file_name_AESTETIK = "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/AESTETIK/{model_tune}/best_params_AESTETIK.yaml"
+        param_file_name_AESTETIK = "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/{hvg_num}/AESTETIK/{model_tune}/best_params_AESTETIK.yaml"
     output:
         latent_out  = "results/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/{hvg_num}/AESTETIK/{model_tune}/{samples}/latent.npy",
         cluster_out = "results/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/{hvg_num}/AESTETIK/{model_tune}/{samples}/cluster.npy",
@@ -403,113 +357,3 @@ rule score_AESTETIK_eval:
             --eval_samples {params.eval_samples} \
             > {log} 2>&1
         """
-
-# def compute_latent_in_list_AESTETIK_prior(wildcards):
-#     eval_samples = CROSS_VALIDATION_SPLIT_DICT[wildcards.fold_name][1]
-#     grouping_keys = get_grouping_keys(wildcards.dataset)
-#     samples_group_list = compute_samples_group_list(
-#         grouping_keys=grouping_keys,
-#         samples=eval_samples,
-#         dataset=wildcards.dataset   
-#     )
-#     latent_in_list = [
-#         f"results/{wildcards.dataset}/eval/{wildcards.fold_name}/{wildcards.method_tune}/batch_key_{wildcards.batch_key}/AESTETIK/{wildcards.model_tune}/{"_".join(samples_group)}/data_integrated_t.npy"
-#         for samples_group in samples_group_list
-#     ]
-#     return latent_in_list
-
-# def compute_clusters_in_list_AESTETIK_prior(wildcards):
-#     eval_samples = CROSS_VALIDATION_SPLIT_DICT[wildcards.fold_name][1]
-#     grouping_keys = get_grouping_keys(wildcards.dataset)
-#     samples_group_list = compute_samples_group_list(
-#         grouping_keys=grouping_keys,
-#         samples=eval_samples,
-#         dataset=wildcards.dataset   
-#     )
-#     clusters_in_list = [
-#         f"results/{wildcards.dataset}/eval/{wildcards.fold_name}/{wildcards.method_tune}/batch_key_{wildcards.batch_key}/AESTETIK/{wildcards.model_tune}/{"_".join(samples_group)}/cluster_t_prior.npy"
-#         for samples_group in samples_group_list
-#     ]
-#     return clusters_in_list
-
-# rule score_AESTETIK_prior_eval:
-#     input:
-#         adata_in = "results/{dataset}/preprocessing/merging/merged.h5ad",
-#         latent_in_list = compute_latent_in_list_AESTETIK_prior,
-#         clusters_in_list = compute_clusters_in_list_AESTETIK_prior 
-#     output: 
-#         score_out = "results/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/AESTETIK/{model_tune}/score_prior.csv"
-#     params:
-#         eval_samples = lambda wildcards: CROSS_VALIDATION_SPLIT_DICT[wildcards.fold_name][1],
-#         sample_in_list = compute_sample_in_list
-#     log:
-#         "logs/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/AESTETIK/{model_tune}/score_prior.log"
-#     conda:
-#         "evaluation-env"
-#     shell:
-#         """
-#         python -u workflow/scripts/evaluating/evaluate_dw.py \
-#             --adata_in {input.adata_in} \
-#             --clusters_in_list {input.clusters_in_list} \
-#             --latent_in_list {input.latent_in_list} \
-#             --sample_in_list {params.sample_in_list} \
-#             --score_out {output.score_out} \
-#             --batch_key {wildcards.batch_key} \
-#             --eval_samples {params.eval_samples} \
-#             > {log} 2>&1
-#         """
-
-# def compute_latent_in_list_AESTETIK_prior_m(wildcards):
-#     eval_samples = CROSS_VALIDATION_SPLIT_DICT[wildcards.fold_name][1]
-#     grouping_keys = get_grouping_keys(wildcards.dataset)
-#     samples_group_list = compute_samples_group_list(
-#         grouping_keys=grouping_keys,
-#         samples=eval_samples,
-#         dataset=wildcards.dataset   
-#     )
-#     latent_in_list = [
-#         f"results/{wildcards.dataset}/eval/{wildcards.fold_name}/{wildcards.method_tune}/batch_key_{wildcards.batch_key}/AESTETIK/{wildcards.model_tune}/{"_".join(samples_group)}/data_integrated_m.npy"
-#         for samples_group in samples_group_list
-#     ]
-#     return latent_in_list
-
-# def compute_clusters_in_list_AESTETIK_prior_m(wildcards):
-#     eval_samples = CROSS_VALIDATION_SPLIT_DICT[wildcards.fold_name][1]
-#     grouping_keys = get_grouping_keys(wildcards.dataset)
-#     samples_group_list = compute_samples_group_list(
-#         grouping_keys=grouping_keys,
-#         samples=eval_samples,
-#         dataset=wildcards.dataset   
-#     )
-#     clusters_in_list = [
-#         f"results/{wildcards.dataset}/eval/{wildcards.fold_name}/{wildcards.method_tune}/batch_key_{wildcards.batch_key}/AESTETIK/{wildcards.model_tune}/{"_".join(samples_group)}/cluster_m_prior.npy"
-#         for samples_group in samples_group_list
-#     ]
-#     return clusters_in_list
-
-# rule score_AESTETIK_prior_m_eval:
-#     input:
-#         adata_in = "results/{dataset}/preprocessing/merging/merged.h5ad",
-#         latent_in_list = compute_latent_in_list_AESTETIK_prior_m,
-#         clusters_in_list = compute_clusters_in_list_AESTETIK_prior_m 
-#     output: 
-#         score_out = "results/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/AESTETIK/{model_tune}/score_prior_m.csv"
-#     params:
-#         eval_samples = lambda wildcards: CROSS_VALIDATION_SPLIT_DICT[wildcards.fold_name][1],
-#         sample_in_list = compute_sample_in_list
-#     log:
-#         "logs/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/AESTETIK/{model_tune}/score_prior_m.log"
-#     conda:
-#         "evaluation-env"
-#     shell:
-#         """
-#         python -u workflow/scripts/evaluating/evaluate_dw.py \
-#             --adata_in {input.adata_in} \
-#             --clusters_in_list {input.clusters_in_list} \
-#             --latent_in_list {input.latent_in_list} \
-#             --sample_in_list {params.sample_in_list} \
-#             --score_out {output.score_out} \
-#             --batch_key {wildcards.batch_key} \
-#             --eval_samples {params.eval_samples} \
-#             > {log} 2>&1
-#         """

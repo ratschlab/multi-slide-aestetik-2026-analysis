@@ -24,9 +24,13 @@ include: "rules/preprocessing/extract_morphology_features.smk"
 include: "rules/preprocessing/pre_merge_processing.smk"
 include: "rules/preprocessing/merge_morphology_features.smk"
 include: "rules/tuning/parameter_tuning_AESTETIK.smk"
+include: "rules/evaluating/parameter_evaluation_AESTETIK.smk"
+
 #=====================================================================#
 #                           Workflow Targets                          #
 #=====================================================================#
+
+# Uncomment step by step
 rule all:
     input:
         # 1. Prepare each AnnData object individually (e.g. Morphology feature extraction)

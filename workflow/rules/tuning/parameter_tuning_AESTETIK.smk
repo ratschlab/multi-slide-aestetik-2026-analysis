@@ -202,19 +202,19 @@ rule best_params_data_integration:
 rule latent_cluster_AESTETIK_tune:
     input: 
         adata_in = "results/{dataset}/preprocessing/merging/merged.h5ad",
-        batch_corrected_transcriptomics_in = "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/data_integrated_t/{param_file_name_integration}.npy",
+        batch_corrected_transcriptomics_in = "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/data_integrated_t/{hvg_num}/{param_file_name_integration}.npy",
         batch_corrected_morphology_in = "results/{dataset}/tune/{fold_name}/harmony/batch_key_{batch_key}/{image_feature_model}/data_integrated_m/theta_2.npy",
         param_file_name_AESTETIK = "results/tuning/AESTETIK/params/{param_file_name_AESTETIK}.yaml"
     output:
-        latent_out  = "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/AESTETIK/latent/{param_file_name_integration}-{param_file_name_AESTETIK}.npy",
-        cluster_out = "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/AESTETIK/cluster/{param_file_name_integration}-{param_file_name_AESTETIK}.npy",
+        latent_out  = "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/{hvg_num}/AESTETIK/latent/{param_file_name_integration}-{param_file_name_AESTETIK}.npy",
+        cluster_out = "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/{hvg_num}/AESTETIK/cluster/{param_file_name_integration}-{param_file_name_AESTETIK}.npy",
     params:
         tune_samples = lambda wildcards: CROSS_VALIDATION_SPLIT_DICT[wildcards.fold_name][0],
         loss_plot_filename = "{param_file_name_integration}-{param_file_name_AESTETIK}.png"
     conda:
         "aestetik-dev"
     log:
-        "logs/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/AESTETIK/latent_cluster/{param_file_name_integration}-{param_file_name_AESTETIK}.log"
+        "logs/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/{hvg_num}/AESTETIK/latent_cluster/{param_file_name_integration}-{param_file_name_AESTETIK}.log"
     shell:
         """
         python -u workflow/scripts/models/AESTETIK/run_AESTETIK.py \
@@ -237,8 +237,9 @@ def compute_cluster_paths_best_params_AESTETIK(wildcards):
     param_file_name_integration_list = PARAM_FILE_NAMES_ABLATION_DICT[wildcards.method_tune]
     param_file_name_AESTETIK_list = PARAM_FILE_NAMES_ABLATION_DICT[wildcards.model_tune]
     cluster_paths = expand(
-        "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/AESTETIK/cluster/{param_file_name_integration}-{param_file_name_AESTETIK}.npy",
+        "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/{hvg_num}/AESTETIK/cluster/{param_file_name_integration}-{param_file_name_AESTETIK}.npy",
         dataset = wildcards.dataset,
+        hvg_num = wildcards.hvg_num,
         fold_name = wildcards.fold_name,
         method_tune = wildcards.method_tune,
         param_file_name_integration = param_file_name_integration_list,
@@ -252,8 +253,9 @@ def compute_latent_paths_best_params_AESTETIK(wildcards):
     param_file_name_integration_list = PARAM_FILE_NAMES_ABLATION_DICT[wildcards.method_tune]
     param_file_name_AESTETIK_list = PARAM_FILE_NAMES_ABLATION_DICT[wildcards.model_tune]
     latent_paths = expand(
-        "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/AESTETIK/latent/{param_file_name_integration}-{param_file_name_AESTETIK}.npy",
+        "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/{hvg_num}/AESTETIK/latent/{param_file_name_integration}-{param_file_name_AESTETIK}.npy",
         dataset = wildcards.dataset,
+        hvg_num = wildcards.hvg_num,
         fold_name = wildcards.fold_name,
         method_tune = wildcards.method_tune,
         param_file_name_integration = param_file_name_integration_list,
@@ -270,15 +272,15 @@ rule best_params_AESTETIK:
         latent_paths = compute_latent_paths_best_params_AESTETIK,  
         param_data_integration_path_dir = "results/tuning/{method_tune}/params/"
     output:
-        best_params_data_integration_out = "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/AESTETIK/{model_tune}/best_params_data_integration.yaml",
-        best_params_AESTETIK_out  = "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/AESTETIK/{model_tune}/best_params_AESTETIK.yaml",
-        score_out = "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/AESTETIK/{model_tune}/score.csv"
+        best_params_data_integration_out = "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/{hvg_num}/AESTETIK/{model_tune}/best_params_data_integration.yaml",
+        best_params_AESTETIK_out  = "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/{hvg_num}/AESTETIK/{model_tune}/best_params_AESTETIK.yaml",
+        score_out = "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/{hvg_num}/AESTETIK/{model_tune}/score.csv"
     params:
         tune_samples = lambda wildcards: CROSS_VALIDATION_SPLIT_DICT[wildcards.fold_name][0],
     conda:
         "evaluation-env"
     log:
-        "logs/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/AESTETIK/{model_tune}/best_params.log"
+        "logs/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/{hvg_num}/AESTETIK/{model_tune}/best_params.log"
     shell:
         """
         python -u workflow/scripts/tuning/compute_best_params_AESTETIK.py \

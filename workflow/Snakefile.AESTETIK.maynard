@@ -46,13 +46,14 @@ rule all:
         # ),
         # 3. Select optimal hyperparameters on tuning samples 
         # expand(
-        #     "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/AESTETIK/{model_tune}/score.csv",
+        #     "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/{hvg_num}/AESTETIK/{model_tune}/score.csv",
         #     dataset = DATASET,
         #     fold_name = FOLD_NAMES_CROSSDONOR,
         #     method_tune = ["scvi", "harmony", "scanorama"],
         #     batch_key = ["sample"],
         #     image_feature_model = ["inception"],
-        #     model_tune = DATASET_INFO_ABLATION["MODEL_TUNE"]
+        #     model_tune = DATASET_INFO_ABLATION["MODEL_TUNE"],
+        #     hvg_num = ["3000"]
         # ),        
         # 4. Compute test score on test samples
         # expand(
@@ -63,5 +64,5 @@ rule all:
         #       batch_key = ["sample"],
         #       image_feature_model = ["inception"],
         #       hvg_num = ["3000"],
-        #       model_tune = DATASET_INFO_ABLATION["MODEL"]
+        #       model_tune = DATASET_INFO_ABLATION["MODEL_TUNE"]
         # )
