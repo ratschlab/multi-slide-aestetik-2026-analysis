@@ -138,4 +138,3 @@ dependencies:
   - parso==0.8.4=pyhd8ed1ab_0
   - filelock==3.13.1=pyhd8ed1ab_0
   - setuptools==75.1.0=pyhd8ed1ab_0
-prefix: /cluster/apps/grlab/jusdai/conda/envs/cancerfoundation
