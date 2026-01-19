@@ -1,0 +1,180 @@
+executor: slurm
+jobs: 30
+
+# Default resources for all jobs (CPU partition)
+default-resources:
+  - slurm_account=grlab
+  - partition=compute       
+  - mem_mb=32000 
+  - threads=1
+  - runtime=60
+
+latency-wait: 60
+rerun-incomplete: true
+keep-going: true
+use-conda: true
+
+# Rule-specific resources for GPU jobs
+set-resources:
+  extract_morphology_features_inception:
+    slurm_partition: gpu
+    slurm_extra: "'--gres=gpu:1'"
+    runtime: 20
+  
+  extract_morphology_features:
+   slurm_partition: gpu
+   slurm_extra: "'--gres=gpu:1'"
+   runtime: 20
+  
+  merge:
+    mem_mb: 40000
+
+  data_integrate_t_tune:
+    slurm_partition: gpu
+    slurm_extra: "'--gres=gpu:1'"
+    runtime: 45
+
+  latent_cluster_AESTETIK_tune:
+    slurm_partition: gpu
+    slurm_extra: "'--gres=gpu:1 --exclude=gpu-biomed-03,gpu-biomed-07,gpu-biomed-08,gpu-biomed-09,gpu-biomed-10,gpu-biomed-12'"
+    runtime: 200
+#    slurm_extra: "'--gres=gpu:1'"
+
+  data_integrate_t_eval:
+    slurm_partition: gpu
+    slurm_extra: "'--gres=gpu:1'"
+    runtime: 45
+  
+  data_integrate_t_AESTETIK_eval:
+    runtime: 120
+    slurm_partition: gpu
+    slurm_extra: "'--gres=gpu:1'"
+  
+  latent_cluster_AESTETIK_eval:
+    slurm_partition: gpu
+    slurm_extra: "'--gres=gpu:1 --exclude=gpu-biomed-03,gpu-biomed-07,gpu-biomed-08,gpu-biomed-09,gpu-biomed-10,gpu-biomed-12'"
+#    slurm_extra: "'--gres=gpu:1'"
+
+  cluster_GraphST_tune:
+    slurm_partition: gpu 
+    slurm_extra: "'--gres=gpu:1'"
+    runtime: 30
+
+  latent_cluster_GraphST_eval:
+    slurm_partition: gpu
+    slurm_extra: "'--gres=gpu:1'"
+    runtime: 30
+
+  best_params_GraphST:
+    slurm_partition: gpu
+    slurm_extra: "'--gres=gpu:1'"
+    threads: 4
+    runtime: 200
+    mem_mb: 32000
+     
+  latent_CancerFoundation_eval:
+    slurm_partition: gpu
+    slurm_extra: "'--gres=gpu:1'"
+    runtime: 200
+  
+  best_params_data_integration:
+   slurm_partition: gpu
+   slurm_extra: "'--gres=gpu:1'"
+   runtime: 30
+   threads: 4
+
+  score_CancerFoundation_eval:
+   slurm_partition: gpu
+   slurm_extra: "'--gres=gpu:1'"
+   runtime: 100 
+
+  score_data_integration_eval:
+#   slurm_partition: gpu
+#   slurm_extra: "'--gres=gpu:1'"
+   runtime: 30
+
+  best_params_AESTETIK:
+   slurm_partition: gpu
+   slurm_extra: "'--gres=gpu:1'"
+   runtime: 400
+   mem_mb: 40000
+   threads: 1      
+
+  best_params_CancerFoundation_AESTETIK:
+   slurm_partition: gpu
+   slurm_extra: "'--gres=gpu:1'"
+   runtime: 400
+   mem_mb: 40000
+   threads: 1
+ 
+  score_GraphST_eval:
+   slurm_partition: gpu
+   slurm_extra: "'--gres=gpu:1'"
+   runtime: 30 
+   mem_mb: 32000   
+
+  data_integrate_t_AESTETIK_eval_dw:
+#   slurm_partition: gpu
+#   slurm_extra: "'--gres=gpu:1'"
+   runtime: 60
+   mem_mb: 32000
+
+  score_AESTETIK_eval:
+   slurm_partition: gpu
+   slurm_extra: "'--gres=gpu:1'"
+   runtime: 30
+   mem_mb: 32000 
+  
+  data_integrate_t_eval_dw:
+#   slurm_partition: gpu
+#   slurm_extra: "'--gres=gpu:1'"
+   runtime: 30
+   mem_mb: 32000 
+
+  score_data_integration_eval_dw:
+   slurm_partition: gpu
+   slurm_extra: "'--gres=gpu:1'"
+   runtime: 30
+   mem_mb: 32000
+ 
+  score_AESTETIK_prior_eval:
+   slurm_partition: gpu
+   slurm_extra: "'--gres=gpu:1'"
+   runtime: 30
+   mem_mb: 32000 
+
+  latent_CancerFoundation_Harmony_uncorrected_tune:
+   slurm_partition: gpu
+   slurm_extra: "'--gres=gpu:1'"
+   runtime: 30
+   mem_mb: 32000
+
+  best_params_CancerFoundation_Harmony:
+   slurm_partition: gpu
+   slurm_extra: "'--gres=gpu:1'"
+   runtime: 100
+   mem_mb: 32000
+
+  score_CancerFoundation_Harmony_eval:
+   slurm_partition: gpu
+   slurm_extra: "'--gres=gpu:1'"
+   runtime: 30
+   mem_mb: 32000
+
+  latent_cluster_CancerFoundation_AESTETIK_tune:
+   slurm_partition: gpu
+   slurm_extra: "'--gres=gpu:1 --exclude=gpu-biomed-03,gpu-biomed-07,gpu-biomed-08,gpu-biomed-09,gpu-biomed-10,gpu-biomed-12'"
+   runtime: 120
+   mem_mb: 32000
+
+  latent_cluster_CancerFoundation_Harmony_AESTETIK_eval:
+   slurm_partition: gpu
+   slurm_extra: "'--gres=gpu:1 --exclude=gpu-biomed-03,gpu-biomed-07,gpu-biomed-08,gpu-biomed-09,gpu-biomed-10,gpu-biomed-12'"
+   runtime: 120
+   mem_mb: 32000
+  
+  score_CancerFoundation_Harmony_AESTETIK_eval:
+   slurm_partition: gpu
+   slurm_extra: "'--gres=gpu:1 --exclude=gpu-biomed-03,gpu-biomed-07,gpu-biomed-08,gpu-biomed-09,gpu-biomed-10,gpu-biomed-12'"
+   runtime: 30
+   mem_mb: 32000 
