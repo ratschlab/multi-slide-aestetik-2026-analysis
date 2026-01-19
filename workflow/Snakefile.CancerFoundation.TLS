@@ -25,24 +25,36 @@ include: "rules/tuning/parameter_tuning_CancerFoundation_Harmony.smk"
 
 rule all:
     input:
-        # CancerFoundation
+        # 1. Prepare each AnnData object individually (e.g. Morphology feature extraction)
         expand(
-            "results/{dataset}/eval/{fold_name}/CancerFoundation/batch_key_{batch_key}/score.csv",
+             "results/{dataset}/preprocessing/merging/{image_feature_model}/morphology_features.npy",
             dataset = DATASET,
-            fold_name = FOLD_NAMES_CROSSDONOR,
-            batch_key = ["sample"]
+            image_feature_model = ["inception"]
         ),
-        # CancerFoundation + Harmony
-        expand(
-            "results/{dataset}/eval/{fold_name}/CancerFoundation_Harmony/batch_key_{batch_key}/score.csv",
-            dataset = DATASET,
-            fold_name = FOLD_NAMES_CROSSDONOR,
-            batch_key = ["sample"]
-        ),
-        expand(
-            "results/{dataset}/eval/{fold_name}/CancerFoundation_Harmony/batch_key_{batch_key}/AESTETIK/{model_tune}/score.csv",
-            dataset = DATASET,
-            fold_name = FOLD_NAMES_CROSSDONOR,
-            batch_key = ["sample"],
-            model_tune = ["AESTETIK"]
-        )
+        # 2. Merge AnnData objects
+        # expand(
+        #      "results/{dataset}/preprocessing/merging/merged.h5ad",
+        #      dataset = DATASET
+        # ),
+        # 3. Select hyperparameters and compute test scores CancerFoundation
+        # expand(
+        #     "results/{dataset}/eval/{fold_name}/CancerFoundation/batch_key_{batch_key}/score.csv",
+        #     dataset = DATASET,
+        #     fold_name = FOLD_NAMES_CROSSDONOR,
+        #     batch_key = ["sample"]
+        # ),
+        # 4. Select hyperparameters and compute test scores CancerFoundation + Harmony
+        # expand(
+        #     "results/{dataset}/eval/{fold_name}/CancerFoundation_Harmony/batch_key_{batch_key}/score.csv",
+        #     dataset = DATASET,
+        #     fold_name = FOLD_NAMES_CROSSDONOR,
+        #     batch_key = ["sample"]
+        # ),
+        # 5. Select hyperparameters and compute test scores CancerFoundation + Harmony + AESTETIK
+        # expand(
+        #     "results/{dataset}/eval/{fold_name}/CancerFoundation_Harmony/batch_key_{batch_key}/AESTETIK/{model_tune}/score.csv",
+        #     dataset = DATASET,
+        #     fold_name = FOLD_NAMES_CROSSDONOR,
+        #     batch_key = ["sample"],
+        #     model_tune = ["AESTETIK"]
+        # ),

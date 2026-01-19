@@ -29,13 +29,36 @@ include: "rules/tuning/parameter_tuning_AESTETIK.smk"
 #=====================================================================#
 rule all:
     input:
+        # 1. Prepare each AnnData object individually (e.g. Morphology feature extraction)
         expand(
-            "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/AESTETIK/{model_tune}/score.csv",
+             "results/{dataset}/preprocessing/merging/{image_feature_model}/morphology_features.npy",
             dataset = DATASET,
-            fold_name = FOLD_NAMES_CROSSDONOR,
-            method_tune = ["unintegrated"],
-            batch_key = ["sample"],
-            image_feature_model = ["inception"],
-            model_tune = ["AESTETIK"]
+            image_feature_model = ["inception"]
         ),
+        # 2. Merge AnnData objects
+        # expand(
+        #      "results/{dataset}/preprocessing/merging/merged.h5ad",
+        #      dataset = DATASET
+        # ),
+        # 3. Select optimal hyperparameters on tuning samples 
+        # expand(
+        #     "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/AESTETIK/{model_tune}/score.csv",
+        #     dataset = DATASET,
+        #     fold_name = FOLD_NAMES_CROSSDONOR,
+        #     method_tune = ["scvi", "harmony", "scanorama"],
+        #     batch_key = ["sample"],
+        #     image_feature_model = ["inception"],
+        #     model_tune = DATASET_INFO_ABLATION["MODEL_TUNE"]
+        # ),
+        # 4. Compute test score on test samples
+        # expand(
+        #     "results/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/{hvg_num}/AESTETIK/{model_tune}/score.csv",
+        #     dataset = DATASET,
+        #     fold_name = FOLD_NAMES_CROSSDONOR,
+        #     method_tune = ["scvi", "harmony", "scanorama"],
+        #     batch_key = ["sample"],
+        #     image_feature_model = ["inception"],
+        #     hvg_num = ["3000"],
+        #     model_tune = DATASET_INFO_ABLATION["MODEL_TUNE"]
+        # )
 

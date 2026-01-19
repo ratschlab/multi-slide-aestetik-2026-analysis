@@ -94,17 +94,11 @@ def run_model(
         batch_size=7000,
         clustering_method=clustering_method
     )
-    # early_stopping_params = {
-    #      "patience": 8,
-    #      "min_delta": 0.0
-    # }
     model.fit_predict(
         adata,
         used_obsm_transcriptomics=used_obsm_transcriptomics,
         used_obsm_morphology=used_obsm_morphology,
         used_obs_sample=used_obs_sample,
-    #    validation_split=0.1,
-    #    early_stopping_params=early_stopping_params,
         cluster=True
     )
     
@@ -154,6 +148,7 @@ def main():
         
     
     print("Calling run_model...")
+    # BGM selected for LIBD Human DLPFC, k-means for Tumor Profiler and TLS lung cancer
     if args.dataset == "maynard_human_brain_analysis":
         clustering_method = "bgm"
     elif args.dataset in ["10x_TuPro", "TLS"]:

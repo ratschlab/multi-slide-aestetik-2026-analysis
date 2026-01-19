@@ -43,6 +43,7 @@ def parse_args():
         "--batch_key",
         required=True
     )
+    # We always use 3000
     parser.add_argument(
         "--hvg_num",
         type=int,
