@@ -8,10 +8,7 @@ sys.path.insert(0, str(Path(workflow.basedir) / "scripts"))
 
 from utils.utils_tuning import construct_param_file_name, generate_parameter_combinations
 
-# Post-merge processing and PCA computation rule
-# 1. Subset the AnnData object to tuning samples
-# 2. Preprocess transcriptomics data (normalize, log1p, scale, filter cells)
-# 3. Compute PCA features for transcriptomics and morphology
+# PCA reduction for morphology features
 rule pmp_tune:
     input:
         adata_in = "results/{dataset}/preprocessing/merging/merged.h5ad",
@@ -100,6 +97,7 @@ rule data_integrate_t_tune:
             --hvg_num {wildcards.hvg_num} \
             > {log} 2>&1
         """
+
 # Clustering batch-corrected latent representation rule for tuning
 # 1. Subset the AnnData object to tuning samples
 # 2. clustering
@@ -126,7 +124,7 @@ rule cluster_data_integration_tune:
             > {log} 2>&1
         """
 
-# Selecting best hyperparameters for batch-integration method rule
+# Selecting best hyperparameters for batch-correction method rule
 # 1. Collecting all relevant cluster files
 # 2. Choosing hyperparameter combination with selection score (i.e. 0.6*Bio + 0.4*Batch)
 def compute_cluster_paths_best_params(wildcards):
@@ -232,7 +230,7 @@ rule latent_cluster_AESTETIK_tune:
 
 # Selecting best hyperparameters for batch-integration methods + AESTETIK rule
 # 1. Collecting all relevant cluster files
-# 2. Choosing hyperparameter combination with highest mean ARI score
+# 2. Choosing hyperparameter combinations with highest composite score
 def compute_cluster_paths_best_params_AESTETIK(wildcards):
     param_file_name_integration_list = PARAM_FILE_NAMES_ABLATION_DICT[wildcards.method_tune]
     param_file_name_AESTETIK_list = PARAM_FILE_NAMES_ABLATION_DICT[wildcards.model_tune]
