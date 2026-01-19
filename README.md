@@ -15,7 +15,7 @@ This section outlines the organization of the repository for this Snakemake pipe
 
 ## Getting started
 ### 1. Installing conda environments
-The conda environments required for the different rules and the plotting notebooks are provided as YAML files [here](https://github.com/ratschlab/projects2025-bsc-thesis-multi-slide-st-rep/tree/main/envs). They can be created by running:
+The conda environments required for the different rules and the plotting notebooks are provided as YAML files [here](https://github.com/ratschlab/multi-slide-aestetik-2026-analysis/tree/master/envs). They can be created by running:
 ```bash
 conda env create -f=path/to/environment.yaml
 ```
