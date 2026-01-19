@@ -38,7 +38,7 @@ data/dataset/maynard_human_brain_analysis/
 ```
 
 ### 2. Config files
-The execution profile for Snakemake, which contains the resource allocations (CPU, GPU, Memory), is located [here](https://github.com/ratschlab/projects2025-bsc-thesis-multi-slide-st-rep/tree/main/config/slurm).
+The execution profile for Snakemake, which contains the resource allocations (CPU, GPU, Memory), is located [here](https://github.com/ratschlab/multi-slide-aestetik-2026-analysis/tree/master/config/slurm).
 
 Each dataset subdirectory in `config/data/` contains an `info.yaml` file. It defines dataset-specific metadata and the nested cross-validation folds used for tuning and testing.
 ### 3. Running the pipeline
