@@ -42,13 +42,7 @@ The execution profile for Snakemake, which contains the resource allocations (CP
 
 Each dataset subdirectory in `config/data/` contains an `info.yaml` file. It defines dataset-specific metadata and the nested cross-validation folds used for tuning and testing.
 ### 3. Running the pipeline
-The pipeline is executed incrementally. The command must be run multiple times, with the target outputs in the Snakefile being uncommented step-by-step.
-#### Execution steps:
-1. Open the specific `Snakefile.<method>.<dataset>` you wish to run.
-2. Locate `rule all` at the bottom of the file.
-3. Uncomment the `expand()` function for the current step (e.g., start with Step 1).
-4. Execute the command template below.
-5. Repeat for subsequent steps (e.g., Step 2) once the previous run completes successfully.
+The pipeline is executed by running the following command from the root directory of the project:
 
 #### Command template
 ```bash
@@ -62,7 +56,7 @@ The pipeline is executed incrementally. The command must be run multiple times, 
 - `10x_TuPro` (Tumor Profiler dataset)
 - `TLS` (USZ Lung Cancer dataset)
   
-The placeholders `<method>` and `<dataset>` in the command template need to be replaced with one of the options above. The command is run from the root directory of the project. This pipeline was developed using Snakemake version 9.5.1. 
+The placeholders `<method>` and `<dataset>` in the command template need to be replaced with one of the options above. This pipeline was developed using Snakemake version 9.5.1. 
 
 ### 4. Visualizing the workflow
 To better understand the logical flow and rule dependencies of the pipeline, Snakemake can create a dependency graph of the rules, which can be piped into an image file:
