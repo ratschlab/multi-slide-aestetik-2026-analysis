@@ -140,4 +140,3 @@ dependencies:
   - conda-forge/linux-64::imagemagick==7.1.1_34=pl5321h688295e_0
   - conda-forge/linux-64::libvips==8.16.1=h5946dcc_3
   - conda-forge/linux-64::pyvips==3.0.0=py39h570da4e_0
-prefix: /cluster/apps/grlab/jusdai/conda/envs/aestetik-dev
