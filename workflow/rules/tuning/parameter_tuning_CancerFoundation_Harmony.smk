@@ -131,7 +131,7 @@ rule best_params_CancerFoundation_Harmony:
 rule latent_cluster_CancerFoundation_AESTETIK_tune:
     input: 
         adata_in = "results/{dataset}/preprocessing/merging/merged.h5ad",
-        batch_corrected_morphology_in = "results/{dataset}/tune/{fold_name}/harmony/batch_key_{batch_key}/data_integrated_m/theta_2.npy",
+        batch_corrected_morphology_in = "results/{dataset}/tune/{fold_name}/harmony/batch_key_{batch_key}/inception/data_integrated_m/theta_2.npy",
         batch_corrected_transcriptomics_in = "results/{dataset}/tune/{fold_name}/CancerFoundation_Harmony/batch_key_{batch_key}/latent_corrected/{param_file_name_integration}.npy",
         param_file_name_AESTETIK = "results/tuning/AESTETIK/params/{param_file_name_AESTETIK}.yaml"
     output:

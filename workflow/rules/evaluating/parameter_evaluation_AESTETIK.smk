@@ -38,11 +38,11 @@ rule data_integrate_t_eval:
         adata_in = "results/{dataset}/preprocessing/merging/merged.h5ad",
         param_file = "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/best_params_t.yaml"
     output:
-        data_integrated_t_out = "results/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/{hvg_num}/data_integrated_t.npy"
+        data_integrated_t_out = "results/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/data_integrated_t.npy"
     params:
         eval_samples = lambda wildcards: CROSS_VALIDATION_SPLIT_DICT[wildcards.fold_name][1]
     log:
-        "logs/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/{hvg_num}/data_integrate_t.log"
+        "logs/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/data_integrate_t.log"
     conda:
         lambda wildcards: "scvi-env" if "scvi" in wildcards.method_tune else "integration-env"
     shell:
@@ -58,7 +58,6 @@ rule data_integrate_t_eval:
             --samples {params.eval_samples} \
             --method_tune {wildcards.method_tune} \
             --batch_key {wildcards.batch_key} \
-            --hvg_num {wildcards.hvg_num} \
             > {log} 2>&1
         """
 
@@ -154,13 +153,13 @@ rule score_data_integration_eval:
 rule data_integrate_t_AESTETIK_eval:
     input:
         adata_in = "results/{dataset}/preprocessing/merging/merged.h5ad",
-        param_file = "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/AESTETIK/{model_tune}/best_params_data_integration.yaml"
+        param_file = "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/{hvg_num}/AESTETIK/{model_tune}/best_params_data_integration.yaml"
     output:
-        data_integrated_t_out = "results/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/AESTETIK/{model_tune}/{hvg_num}/data_integrated_t.npy"
+        data_integrated_t_out = "results/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/{hvg_num}/AESTETIK/{model_tune}/data_integrated_t.npy"
     params:
         eval_samples = lambda wildcards: CROSS_VALIDATION_SPLIT_DICT[wildcards.fold_name][1]
     log:
-        "logs/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/AESTETIK/{model_tune}/{hvg_num}/data_integrate_t.log"
+        "logs/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/{hvg_num}/AESTETIK/{model_tune}/data_integrate_t.log"
     conda:
         lambda wildcards: "scvi-env" if "scvi" in wildcards.method_tune else "integration-env"
     shell:
@@ -209,9 +208,9 @@ rule data_integrate_m_AESTETIK_eval:
 rule latent_cluster_AESTETIK_eval:
     input:
         adata_in = "results/{dataset}/preprocessing/merging/merged.h5ad",
-        batch_corrected_transcriptomics_in = "results/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/AESTETIK/{model_tune}/{hvg_num}/data_integrated_t.npy",
+        batch_corrected_transcriptomics_in = "results/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/{hvg_num}/AESTETIK/{model_tune}/data_integrated_t.npy",
         batch_corrected_morphology_in = "results/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/AESTETIK/{model_tune}/data_integrated_m.npy",
-        param_file_name_AESTETIK = "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/AESTETIK/{model_tune}/best_params_AESTETIK.yaml"
+        param_file_name_AESTETIK = "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/{hvg_num}/AESTETIK/{model_tune}/best_params_AESTETIK.yaml"
     output:
         latent_out  = "results/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/{hvg_num}/AESTETIK/{model_tune}/latent.npy",
         cluster_out = "results/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/{hvg_num}/AESTETIK/{model_tune}/cluster.npy",

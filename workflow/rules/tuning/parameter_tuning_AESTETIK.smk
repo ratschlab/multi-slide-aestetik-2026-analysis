@@ -106,7 +106,7 @@ rule data_integrate_t_tune:
 rule cluster_data_integration_tune:
     input:
         adata_in = "results/{dataset}/preprocessing/merging/merged.h5ad",
-        data_integrated_in = "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/data_integrated_{modality}/{param_file_name_integration}.npy"
+        data_integrated_in = "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/data_integrated_t/3000/{param_file_name_integration}.npy"
     output: 
         cluster_out = "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/cluster_{modality}/{param_file_name_integration}.npy"
     params:
@@ -147,8 +147,8 @@ def compute_cluster_paths_best_params(wildcards):
 def compute_latent_paths_best_params(wildcards):
     param_file_name_integration_list = sorted(PARAM_FILE_NAMES_ABLATION_DICT[wildcards.method_tune])
     
-    cluster_paths = expand(
-        "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/data_integrated_{modality}/{param_file_name_integration}.npy",
+    latent = expand(
+        "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/data_integrated_{modality}/3000/{param_file_name_integration}.npy",
         dataset=wildcards.dataset,
         fold_name=wildcards.fold_name,
         batch_key=wildcards.batch_key,
@@ -157,7 +157,7 @@ def compute_latent_paths_best_params(wildcards):
         param_file_name_integration=param_file_name_integration_list
     )
     
-    return cluster_paths
+    return latent
 
 
 rule best_params_data_integration:

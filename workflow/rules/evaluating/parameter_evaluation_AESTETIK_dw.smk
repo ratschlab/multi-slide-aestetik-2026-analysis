@@ -73,38 +73,6 @@ rule data_integrate_t_eval_dw:
             --batch_key {wildcards.batch_key} \
             > {log} 2>&1
         """
-# # Batch-correcting morphology rule for tuning
-# # 1. Subset the AnnData object to tuning samples
-# # 2. Applying batch-integration method on morphology embeddings
-# rule data_integrate_m_eval_dw:
-#     input:
-#         adata_in = "results/{dataset}/preprocessing/merging/merged.h5ad",
-#         post_merge_processing_morphology_in = "results/{dataset}/eval/{fold_name}/batch_key_{batch_key}/{samples}/pmp_m.npy",
-#         param_file = "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/best_params_m.yaml"
-#     output:
-#         data_integrated_m_out = "results/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/{samples}/data_integrated_m.npy"
-#     params:
-#         sample_list=lambda wildcards: wildcards.samples.split("_")
-#     log:
-#         "logs/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/{samples}/data_integrate_m.log"
-#     conda:
-#         lambda wildcards: "scvi-env" if "scvi" in wildcards.method_tune else "integration-env"
-#     shell:
-#         """
-#         if [[ "{wildcards.method_tune}" == *"scvi"* ]]; then
-#             export LD_LIBRARY_PATH=$CONDA_PREFIX/lib:${{LD_LIBRARY_PATH:-}}
-#             echo "Updated LD_LIBRARY_PATH for scvi method_tune: $LD_LIBRARY_PATH"
-#         fi
-#         python -u workflow/scripts/models/AESTETIK/data_integrate_m.py \
-#             --adata_in {input.adata_in} \
-#             --post_merge_processing_morphology_in {input.post_merge_processing_morphology_in} \
-#             --param_file {input.param_file} \
-#             --data_integrated_m_out {output.data_integrated_m_out} \
-#             --samples {params.sample_list} \
-#             --method_tune {wildcards.method_tune} \
-#             --batch_key {wildcards.batch_key} \
-#             > {log} 2>&1
-#         """
 
 # Clustering batch-corrected latent representation rule for evaluation
 # 1. Subset the AnnData object to tuning samples

@@ -183,7 +183,7 @@ rule data_integrate_t_CancerFoundation_Harmony_AESTETIK_eval:
 rule latent_cluster_CancerFoundation_Harmony_AESTETIK_eval:
     input: 
         adata_in = "results/{dataset}/preprocessing/merging/merged.h5ad",
-        batch_corrected_morphology_in = "results/{dataset}/eval/{fold_name}/harmony/batch_key_{batch_key}/AESTETIK/{model_tune}/data_integrated_m.npy",
+        batch_corrected_morphology_in = "results/{dataset}/eval/{fold_name}/harmony/batch_key_{batch_key}/inception/AESTETIK/{model_tune}/data_integrated_m.npy",
         batch_corrected_transcriptomics_in = "results/{dataset}/eval/{fold_name}/CancerFoundation_Harmony/batch_key_{batch_key}/AESTETIK/{model_tune}/latent_corrected.npy",
         param_file_name_AESTETIK = "results/{dataset}/tune/{fold_name}/CancerFoundation_Harmony/batch_key_{batch_key}/AESTETIK/{model_tune}/best_params_AESTETIK.yaml"
     output:

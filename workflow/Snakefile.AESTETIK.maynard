@@ -32,30 +32,8 @@ include: "rules/evaluating/parameter_evaluation_AESTETIK_dw.smk"
 
 # Uncomment step by step
 rule all:
-    input:
-        # 1. Prepare each AnnData object individually (e.g. Morphology feature extraction)
-        expand(
-             "results/{dataset}/preprocessing/merging/{image_feature_model}/morphology_features.npy",
-            dataset = DATASET,
-            image_feature_model = ["inception"]
-        ),
-        # 2. Merge AnnData objects
-        # expand(
-        #     "results/{dataset}/preprocessing/merging/merged.h5ad",
-        #     dataset = DATASET
-        # ),
-        # 3. Select optimal hyperparameters on tuning samples 
-        expand(
-            "results/{dataset}/tune/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/{hvg_num}/AESTETIK/{model_tune}/score.csv",
-            dataset = DATASET,
-            fold_name = FOLD_NAMES_CROSSDONOR,
-            method_tune = ["scvi", "harmony", "scanorama"],
-            batch_key = ["sample"],
-            image_feature_model = ["inception"],
-            model_tune = DATASET_INFO_ABLATION["MODEL_TUNE"],
-            hvg_num = ["3000"]
-        ),        
-        # 4. Compute test score on test samples
+    input:     
+        # 1. Compute test score on test samples for batch-correction + AESTETIK
         expand(
              "results/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/{image_feature_model}/{hvg_num}/AESTETIK/{model_tune}/score.csv",
               dataset = DATASET,
@@ -65,4 +43,12 @@ rule all:
               image_feature_model = ["inception"],
               hvg_num = ["3000"],
               model_tune = DATASET_INFO_ABLATION["MODEL_TUNE"]
+        ),
+        # 2. Compute test score on test samples for batch-correction
+        expand(
+            "results/{dataset}/eval/{fold_name}/{method_tune}/batch_key_{batch_key}/score_t.csv",
+            dataset = DATASET,
+            fold_name = FOLD_NAMES_DONORWISE,
+            method_tune = ["scvi", "harmony", "scanorama"],
+            batch_key = ["sample"]
         )
