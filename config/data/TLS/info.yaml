@@ -19,8 +19,5 @@ CROSS_VALIDATION_SPLIT_CROSSDONOR:
   "fold2_cd": [[LC1, LC3], [LC2, LC5]]
   "fold3_cd": [[LC1, LC5], [LC2, LC3]]
 
-MODEL_TUNE:
-  - GraphST
-
 BATCH_KEY:
   - sample 
