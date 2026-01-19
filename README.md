@@ -65,7 +65,10 @@ The pipeline is executed incrementally. The command must be run multiple times, 
 The placeholders `<method>` and `<dataset>` in the command template need to be replaced with one of the options above. The command is run from the root directory of the project. This pipeline was developed using Snakemake version 9.5.1. 
 
 ### 4. Visualizing the workflow
-To better understand the workflow, Snakemake can create a dependency graph of the rules, which can be piped into an image file:
+To better understand the logical flow and rule dependencies of the pipeline, Snakemake can create a dependency graph of the rules, which can be piped into an image file:
 ```bash
 snakemake -s Snakefile.<model>.<dataset> --rulegraph | dot -Tpng > rulegraph.png
 ```
+The example below shows the workflow for `batch-correction + AESTETIK` after data merging on the LIBD Human DLPFC dataset:
+
+![rule_graph_tuning_evaluation](rulegraph_tuning_evaluation_single_donor.png)
