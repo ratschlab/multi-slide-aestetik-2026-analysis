@@ -4,7 +4,7 @@ pipeline used for the analysis.
 
 ## Snakemake overview
 This section outlines the organization of the repository for this Snakemake pipeline.
-- `config/`: [data-specific](https://github.com/ratschlab/multi-slide-aestetik-2026-analysis/tree/master/config/data), [batch correction](https://github.com/ratschlab/multi-slide-aestetik-2026-analysis/tree/master/config/integration), and [model](https://github.com/ratschlab/multi-slide-aestetik-2026-analysis/tree/master/config/model) configuration files
+- `config/`: [data-specific](https://github.com/ratschlab/multi-slide-aestetik-2026-analysis/tree/master/config/data), [batch-correction](https://github.com/ratschlab/multi-slide-aestetik-2026-analysis/tree/master/config/integration), and [model](https://github.com/ratschlab/multi-slide-aestetik-2026-analysis/tree/master/config/model) configuration files
 - `envs/`: Conda environment YAML files for reproducible software environments
 - `plotting_notebooks/`: [notebooks](https://github.com/ratschlab/multi-slide-aestetik-2026-analysis/tree/master/plotting_notebooks) for plotting the figures in the paper
 - `workflow/`: analysis workflow components
