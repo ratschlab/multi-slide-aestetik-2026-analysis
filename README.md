@@ -1,6 +1,11 @@
 # Towards Cross-Sample Alignment for Multi-Modal Representation Learning in Spatial Transcriptomics
-This repository contains the code to reproduce the results of the paper "Towards Cross-Sample Alignment for Multi-Modal Representation Learning in Spatial Transcriptomics". We share the Snakemake 
-pipeline used for the analysis.
+This repository contains the code to reproduce the results of the paper "Towards Cross-Sample Alignment for Multi-Modal Representation Learning in Spatial Transcriptomics". We share the Snakemake pipeline used for the analysis.
+
+### NEWS
+
+  - [05.2026] The underlying AESTETIK model presented in [Representation learning for multi-modal spatially resolved transcriptomics data](https://academic.oup.com/bioinformatics/advance-article/doi/10.1093/bioinformatics/btag316/8692433) has been published in Bioinformatics (Oxford)
+  - [03.2026] [Towards Cross-Sample Alignment for Multi-Modal Representation Learning in Spatial Transcriptomics](https://www.biorxiv.org/content/10.64898/2026.03.02.709002v1) will be at ICLR 2026 Learning Meaningful Representations of Life 
+
 
 ## Snakemake overview
 This section outlines the organization of the repository for this Snakemake pipeline.
